@@ -12,6 +12,7 @@ fi
 
 docker compose up -d
 docker compose exec -T web php artisan migrate --seed --force
+docker compose exec -T web chown -R www-data:www-data database storage bootstrap/cache
 docker compose exec -T web php artisan storage:link || true
 
 echo "Selesai. Buka http://localhost:8080"
