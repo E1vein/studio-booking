@@ -1,0 +1,35 @@
+services:
+  web:
+    build: .
+    container_name: laravel-web
+    ports:
+      - "8080:80"
+    env_file:
+      - .env
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - appnet
+
+  db:
+    image: postgres:16
+    container_name: laravel-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: rahasia123
+      POSTGRES_DB: appdb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d appdb"]
+      interval: 5s
+      retries: 10
+    networks:
+      - appnet
+
+networks:
+  appnet:
+
+volumes:
+  pgdata:
