@@ -95,7 +95,7 @@ The Docker environment uses PostgreSQL 16.
 | Database port | `5432` |
 | Database name | `appdb` |
 | Username | `admin` |
-| Password | `rah asia123` |
+| Password | `rahasia123` |
 
 The database connection is configured through Docker Compose.
 
