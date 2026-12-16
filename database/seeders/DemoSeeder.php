@@ -18,6 +18,8 @@ class DemoSeeder extends Seeder
             'password' => bcrypt('password123'), 'role' => 'admin']);
         User::create(['name' => 'Client Demo', 'email' => 'user@demo.com',
             'password' => bcrypt('password123'), 'role' => 'client']);
+	User::create(['name' => 'Gabriel Yanuar Pratama', 'email' => 'gabrielyanuarpratama@gmail.com',
+	    'password' => bcrypt('245314028'), 'role' => 'client']);
 
         $studios = [
             ['Studio A - Podcast', 'Ruang kedap suara untuk podcast & rekaman vokal.', 150000, 4, [
