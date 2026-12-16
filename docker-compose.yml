@@ -6,6 +6,13 @@ services:
       - "8080:80"
     env_file:
       - .env
+    environment:
+      DB_CONNECTION: pgsql
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: appdb
+      DB_USERNAME: admin
+      DB_PASSWORD: rahasia123
     depends_on:
       db:
         condition: service_healthy
