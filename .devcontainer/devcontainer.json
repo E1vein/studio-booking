@@ -1,0 +1,21 @@
+{
+  "name": "Laravel Studio Dev Container",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "web",
+  "workspaceFolder": "/var/www/html",
+  "features": {},
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "onecentlin.laravel-blade",
+        "bradlc.vscode-tailwindcss",
+        "editorconfig.editorconfig"
+      ]
+    }
+  },
+  "forwardPorts": [8080],
+  "remoteUser": "root"
+}
