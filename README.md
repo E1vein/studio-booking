@@ -2,6 +2,22 @@
 
 A studio session booking platform built with **Laravel**. Clients browse studios, pick an available time slot, and pay online. Admins manage studios, operating hours, photos, and bookings from a calendar-based dashboard.
 
+## Menjalankan dengan Docker
+
+### Perintah
+- Docker Desktop (sudah dalam keadaan berjalan)
+- Git
+
+### Cara menjalankan
+
+```bash
+git clone https://github.com/E1vein/studio-booking.git
+cd studio-booking
+sh setup.sh
+```
+
+Tunggu sampai muncul tulisan "Selesai", lalu buka http://localhost:8080
+
 > ## ⚠️ Project status: work in progress
 >
 > - **Not deployed yet.** There is no live demo; the app currently runs locally only.
