@@ -2,24 +2,31 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
-use App\Models\User;
 use App\Models\Studio;
+use App\Models\User;
+use Illuminate\Database\Seeder;
 
 class DemoSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        User::create(['name' => 'Admin Studio', 'email' => 'admin@demo.com',
-            'password' => bcrypt('password123'), 'role' => 'admin']);
-        User::create(['name' => 'Client Demo', 'email' => 'user@demo.com',
-            'password' => bcrypt('password123'), 'role' => 'client']);
-	User::create(['name' => 'Gabriel Yanuar Pratama', 'email' => 'gabrielyanuarpratama@gmail.com',
-	    'password' => bcrypt('245314028'), 'role' => 'client']);
+        User::firstOrCreate(
+            ['email' => 'admin@demo.com'],
+            [
+                'name' => 'Admin Studio',
+                'password' => bcrypt('password123'),
+                'role' => 'admin',
+            ]
+        );
+
+        User::firstOrCreate(
+            ['email' => 'user@demo.com'],
+            [
+                'name' => 'Client Demo',
+                'password' => bcrypt('password123'),
+                'role' => 'client',
+            ]
+        );
 
         $studios = [
             ['Studio A - Podcast', 'Ruang kedap suara untuk podcast & rekaman vokal.', 150000, 4, [
@@ -40,23 +47,33 @@ class DemoSeeder extends Seeder
         ];
 
         foreach ($studios as [$name, $desc, $rate, $cap, $photos]) {
-            $studio = Studio::create([
-                'name' => $name, 'description' => $desc,
-                'hourly_rate' => $rate, 'capacity' => $cap,
-            ]);
+            $studio = Studio::firstOrCreate(
+                ['name' => $name],
+                [
+                    'description' => $desc,
+                    'hourly_rate' => $rate,
+                    'capacity' => $cap,
+                ]
+            );
 
             foreach (range(0, 6) as $day) {
-                $studio->schedules()->create([
-                    'day_of_week' => $day, 'open_time' => '09:00', 'close_time' => '21:00',
-                ]);
+                $studio->schedules()->firstOrCreate(
+                    ['day_of_week' => $day],
+                    [
+                        'open_time' => '09:00',
+                        'close_time' => '21:00',
+                    ]
+                );
             }
 
             foreach ($photos as $order => [$seed, $caption]) {
-                $studio->photos()->create([
-                    'path'       => "https://picsum.photos/seed/{$seed}/800/500",
-                    'caption'    => $caption,
-                    'sort_order' => $order,
-                ]);
+                $studio->photos()->firstOrCreate(
+                    ['sort_order' => $order],
+                    [
+                        'path' => "https://picsum.photos/seed/{$seed}/800/500",
+                        'caption' => $caption,
+                    ]
+                );
             }
         }
     }
