@@ -1,11 +1,17 @@
+
 {
   "name": "Laravel Studio Dev Container",
+
+  "initializeCommand": "sh ${localWorkspaceFolder}/init.sh",
+
   "dockerComposeFile": [
     "../docker-compose.yml"
   ],
+
   "service": "web",
   "workspaceFolder": "/var/www/html",
   "features": {},
+
   "customizations": {
     "vscode": {
       "extensions": [
@@ -16,6 +22,8 @@
       ]
     }
   },
+
   "forwardPorts": [8080],
   "remoteUser": "root"
 }
+
